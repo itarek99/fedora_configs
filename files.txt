@@ -1,0 +1,16 @@
+# Paths relative to $HOME, one per line. Used by backup.sh.
+# This repo is public: never list keys, tokens, shell history or browser profiles.
+.zshrc
+.bashrc
+.gitconfig
+.config/git/ignore
+.config/starship.toml
+.config/ghostty
+.config/zed/settings.json
+.config/mpv
+.config/gtk-3.0/settings.ini
+.config/gtk-4.0/settings.ini
+.config/mimeapps.list
+.config/xdg-terminals.list
+.config/gnome-xdg-terminals.list
+.claude/settings.json

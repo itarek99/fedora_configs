@@ -1,0 +1,19 @@
+window-padding-x = 12
+window-padding-y = 12
+window-decoration = true
+window-width = 90
+window-height = 24
+background = #1c1c1c
+
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 13
+cursor-style = bar
+theme = TokyoNight Night
+
+copy-on-select = true
+confirm-close-surface = false
+scrollback-limit = 100000
+
+keybind = ctrl+v=paste_from_clipboard
+gtk-single-instance = false
+
