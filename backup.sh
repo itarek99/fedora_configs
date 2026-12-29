@@ -25,6 +25,8 @@ if command -v dconf >/dev/null; then
       next
     }
     /^(command-history|welcome-dialog-last-shown-version|storage-main|profiles|queued-pref-category)=/ { next }
+    # Zed is deliberately not backed up, including its dock icon.
+    /^favorite-apps=/ { gsub(/'\''dev\.zed\.Zed\.desktop'\'', /, ""); gsub(/(, )?'\''dev\.zed\.Zed\.desktop'\''/, "") }
     keep && NF { print }
   ' > gnome/settings.ini
   echo "saved: GNOME settings"
