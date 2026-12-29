@@ -42,76 +42,33 @@ VS Code is not saved here; it uses its own Settings Sync.
 
 ## Install the applications
 
-`./install.sh` does all of this. To install only the applications, without
-touching any config:
+Install steps can change, so follow the official site for each application.
 
-```bash
-./install.sh packages flatpaks node
-```
-
-To install them one at a time instead, run these from the repo folder.
-
-**Ghostty, Starship, Zsh**
-
-```bash
-sudo dnf install -y dnf5-plugins
-sudo dnf copr enable -y scottames/ghostty
-sudo dnf copr enable -y atim/starship
-sudo dnf install -y ghostty starship zsh zsh-autosuggestions zsh-syntax-highlighting
-sudo usermod -s /usr/bin/zsh "$USER"
-```
-
-**VS Code**
-
-```bash
-sudo cp packages/repos/vscode.repo /etc/yum.repos.d/
-sudo dnf install -y code
-```
-
-**Docker and DDEV**
-
-```bash
-sudo cp packages/repos/docker-ce.repo packages/repos/ddev.repo /etc/yum.repos.d/
-sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin ddev
-sudo systemctl enable --now docker
-sudo usermod -aG docker "$USER"   # log out and back in afterwards
-```
-
-**Node.js 24 (through nvm)**
-
-```bash
-./install.sh node
-```
-
-**Google Chrome**
-
-```bash
-sudo dnf install -y https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
-```
-
-**Zed and Extension Manager (Flatpak)**
-
-```bash
-./install.sh flatpaks
-```
-
-**mpv and the tools its scripts use** (needs RPM Fusion)
-
-```bash
-sudo dnf install -y \
-  https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
-  https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-sudo dnf install -y --allowerasing mpv ffmpeg yt-dlp wl-clipboard xclip
-```
-
-**Fonts, icons and GNOME extensions**
-
-```bash
-./install.sh fonts icons extensions
-```
-
-The full package list is in `packages/dnf.txt`. After installing, restore the
-settings with `./install.sh configs gnome`.
+| Application | Official website |
+|---|---|
+| Ghostty | https://ghostty.org/docs/install/binary |
+| Starship | https://starship.rs/guide/ |
+| Zsh | https://www.zsh.org/ |
+| zsh-autosuggestions | https://github.com/zsh-users/zsh-autosuggestions |
+| zsh-syntax-highlighting | https://github.com/zsh-users/zsh-syntax-highlighting |
+| Git | https://git-scm.com/downloads/linux |
+| VS Code | https://code.visualstudio.com/docs/setup/linux |
+| Zed | https://zed.dev/docs/linux |
+| Docker Engine | https://docs.docker.com/engine/install/fedora/ |
+| Docker Desktop | https://docs.docker.com/desktop/setup/install/linux/fedora/ |
+| DDEV | https://docs.ddev.com/en/stable/users/install/ddev-installation/ |
+| nvm (Node.js) | https://github.com/nvm-sh/nvm |
+| Google Chrome | https://www.google.com/chrome/ |
+| mpv | https://mpv.io/installation/ |
+| FFmpeg | https://ffmpeg.org/download.html |
+| yt-dlp | https://github.com/yt-dlp/yt-dlp |
+| RPM Fusion (media codecs) | https://rpmfusion.org/Configuration |
+| Flathub | https://flathub.org/setup/Fedora |
+| Extension Manager | https://flathub.org/apps/com.mattjakeman.ExtensionManager |
+| GNOME extensions | https://extensions.gnome.org/ |
+| JetBrains Mono Nerd Font | https://www.nerdfonts.com/font-downloads |
+| Ubuntu Sans | https://fonts.google.com/specimen/Ubuntu+Sans |
+| Tela icons | https://github.com/vinceliuice/Tela-icon-theme |
 
 ## Update this repo after changing a config
 
