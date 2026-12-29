@@ -29,7 +29,6 @@ Any file that gets replaced is first saved in `~/.config-backup-<date>`.
 | Zsh | History, plugins, nvm loading | `~/.zshrc` |
 | Bash | PATH and nvm loading | `~/.bashrc` |
 | Git | Name, email, global ignore | `~/.gitconfig`, `~/.config/git/ignore` |
-| Zed (Flatpak) | Editor settings | `~/.var/app/dev.zed.Zed/config/zed/settings.json` |
 | mpv | Settings, keybinds, scripts, shaders, fonts | `~/.config/mpv/` |
 | Claude Code | Settings only | `~/.claude/settings.json` |
 | GTK 3 and 4 | Basic GTK settings | `~/.config/gtk-3.0/`, `~/.config/gtk-4.0/` |
@@ -38,7 +37,7 @@ Any file that gets replaced is first saved in `~/.config-backup-<date>`.
 | GNOME extensions | Dash to Dock, Astra Monitor, Net Speed Simplified, Logo Menu, Blur my Shell, App Hider, Vertical App Grid | `gnome/settings.ini` |
 | Ptyxis, GNOME Terminal, Text Editor | Fonts, colors, shortcuts | `gnome/settings.ini` |
 
-VS Code is not saved here; it uses its own Settings Sync.
+VS Code is not saved here; it uses its own Settings Sync. Zed settings are not saved either.
 
 ## Install the applications
 

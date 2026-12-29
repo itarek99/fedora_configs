@@ -6,7 +6,6 @@
 .config/git/ignore
 .config/starship.toml
 .config/ghostty
-.var/app/dev.zed.Zed/config/zed/settings.json
 .config/mpv
 .config/gtk-3.0/settings.ini
 .config/gtk-4.0/settings.ini
