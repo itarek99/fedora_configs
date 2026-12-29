@@ -1,2 +1,1 @@
 com.mattjakeman.ExtensionManager
-dev.zed.Zed

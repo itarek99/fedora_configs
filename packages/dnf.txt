@@ -26,7 +26,6 @@ nautilus-open-any-terminal
 kde-connect
 gtk-murrine-engine
 sassc
-amdgpu_top
 # Media
 mpv
 ffmpeg

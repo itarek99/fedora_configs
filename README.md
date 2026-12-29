@@ -37,7 +37,7 @@ Any file that gets replaced is first saved in `~/.config-backup-<date>`.
 | GNOME extensions | Dash to Dock, Astra Monitor, Net Speed Simplified, Logo Menu, Blur my Shell, App Hider, Vertical App Grid | `gnome/settings.ini` |
 | Ptyxis, GNOME Terminal, Text Editor | Fonts, colors, shortcuts | `gnome/settings.ini` |
 
-VS Code is not saved here; it uses its own Settings Sync. Zed settings are not saved either.
+VS Code is not saved here; it uses its own Settings Sync.
 
 ## Install the applications
 
@@ -52,7 +52,6 @@ Install steps can change, so follow the official site for each application.
 | zsh-syntax-highlighting | https://github.com/zsh-users/zsh-syntax-highlighting |
 | Git | https://git-scm.com/downloads/linux |
 | VS Code | https://code.visualstudio.com/docs/setup/linux |
-| Zed | https://zed.dev/docs/linux |
 | Docker Engine | https://docs.docker.com/engine/install/fedora/ |
 | Docker Desktop | https://docs.docker.com/desktop/setup/install/linux/fedora/ |
 | DDEV | https://docs.ddev.com/en/stable/users/install/ddev-installation/ |
@@ -67,6 +66,7 @@ Install steps can change, so follow the official site for each application.
 | GNOME extensions | https://extensions.gnome.org/ |
 | JetBrains Mono Nerd Font | https://www.nerdfonts.com/font-downloads |
 | Ubuntu Sans | https://fonts.google.com/specimen/Ubuntu+Sans |
+| amdgpu_top | https://github.com/Umio-Yasuno/amdgpu_top |
 | Tela icons | https://github.com/vinceliuice/Tela-icon-theme |
 
 ## Update this repo after changing a config
@@ -116,6 +116,6 @@ never add keys, tokens or passwords.
 ## Not included (restore by hand)
 
 - SSH keys, app logins and browser profiles. This repo is public.
-- Operator Mono (VS Code and Zed) and Netflix Sans, which are commercial fonts.
+- Operator Mono (VS Code) and Netflix Sans, which are commercial fonts.
 - VS Code settings and extensions: sign in to Settings Sync with GitHub.
 - Docker Desktop: download the RPM from docker.com.

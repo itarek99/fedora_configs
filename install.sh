@@ -27,6 +27,13 @@ step_packages() {
   sudo dnf install -y --allowerasing --skip-unavailable "${pkgs[@]}" || rc=1
   rpm -q google-chrome-stable >/dev/null 2>&1 || sudo dnf install -y \
     https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm || rc=1
+  # amdgpu_top is not in the Fedora repos; take the RPM from its latest release.
+  if ! rpm -q amdgpu_top >/dev/null 2>&1; then
+    local url
+    url=$(curl -fsSL --retry 3 --retry-all-errors https://api.github.com/repos/Umio-Yasuno/amdgpu_top/releases/latest |
+      grep -oE "https://[^\"]*$(uname -m)\.rpm" | head -1)
+    { [[ -n $url ]] && sudo dnf install -y "$url"; } || rc=1
+  fi
   if rpm -q docker-ce >/dev/null 2>&1; then
     sudo systemctl enable --now docker && sudo usermod -aG docker "$USER" || rc=1
   fi
@@ -43,14 +50,14 @@ step_fonts() {
   local d=$HOME/.local/share/fonts t rc=0; mkdir -p "$d"
   if ! compgen -G "$d/JetBrainsMonoNerdFont*" >/dev/null; then
     t=$(mktemp -d)
-    curl -fL -o "$t/f.tar.xz" https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz &&
+    curl -fL --retry 3 --retry-all-errors -o "$t/f.tar.xz" https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz &&
       tar -xJf "$t/f.tar.xz" -C "$t" && cp "$t"/*.ttf "$d/" || rc=1
     rm -rf "$t"
   fi
   if ! compgen -G "$d/UbuntuSans*" >/dev/null; then
     local base=https://raw.githubusercontent.com/google/fonts/main/ufl/ubuntusans
-    curl -fL -o "$d/UbuntuSans.ttf" "$base/UbuntuSans%5Bwdth,wght%5D.ttf" || rc=1
-    curl -fL -o "$d/UbuntuSans-Italic.ttf" "$base/UbuntuSans-Italic%5Bwdth,wght%5D.ttf" || rc=1
+    curl -fL --retry 3 --retry-all-errors -o "$d/UbuntuSans.ttf" "$base/UbuntuSans%5Bwdth,wght%5D.ttf" || rc=1
+    curl -fL --retry 3 --retry-all-errors -o "$d/UbuntuSans-Italic.ttf" "$base/UbuntuSans-Italic%5Bwdth,wght%5D.ttf" || rc=1
   fi
   compgen -G "$d/OperatorMono*" >/dev/null ||
     echo "NOTE: Operator Mono is a paid font; copy it into $d yourself."
@@ -88,10 +95,10 @@ step_extensions() {
   v=$(gnome-shell --version | grep -oE '[0-9]+' | head -1); t=$(mktemp -d)
   while IFS= read -r u; do
     [[ -d $HOME/.local/share/gnome-shell/extensions/$u ]] && continue
-    url=$(curl -fsS "https://extensions.gnome.org/extension-info/?uuid=$u&shell_version=$v" |
+    url=$(curl -fsS --retry 3 --retry-all-errors "https://extensions.gnome.org/extension-info/?uuid=$u&shell_version=$v" |
       sed -nE 's/.*"download_url": *"([^"]+)".*/\1/p')
     if [[ -z $url ]]; then echo "no build of $u for GNOME $v"; rc=1; continue; fi
-    curl -fsSL -o "$t/e.zip" "https://extensions.gnome.org$url" &&
+    curl -fsSL --retry 3 --retry-all-errors -o "$t/e.zip" "https://extensions.gnome.org$url" &&
       gnome-extensions install --force "$t/e.zip" && echo "installed: $u" || rc=1
   done < <(list packages/gnome-extensions.txt)
   rm -rf "$t"
